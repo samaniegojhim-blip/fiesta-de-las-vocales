@@ -1,0 +1,31 @@
+# La Fiesta de las Vocales
+
+App infantil (3–4 años) para aprender las 5 vocales jugando: **Mimo** la mascota, coro «Las vocales cantan», **Canta tú**, **Jugar** (8 rondas), **¿Empiezan igual?**, **Traza**, **Globos**, **Palabras** y el **Álbum de la fiesta** (15 amigos que se ganan con estrellas). Voz neuronal pregrabada en español de Perú (Camila, `es-PE`), sin internet y sin recoger datos.
+
+## Probarla
+
+- Enlace: <https://samaniegojhim-blip.github.io/fiesta-de-las-vocales/>
+- En Android con Chrome: menú ⋮ → **Instalar app** / **Agregar a la pantalla de inicio**.
+- También se puede abrir como archivo local: descarga `index.html` y ábrelo con Chrome.
+
+Tras la primera visita queda en caché y **funciona sin conexión**.
+
+## Qué contiene
+
+| Archivo | Qué es |
+|---|---|
+| `index.html` | La app completa en un solo archivo (voz, tipografía, Mimo y juegos incrustados) |
+| `manifest.webmanifest` | Nombre, icono y modo `standalone` de la PWA |
+| `sw.js` | Service worker: guarda la app para abrirla sin conexión |
+| `icon-192.png`, `icon-512.png` | Iconos de la app |
+
+## Privacidad
+
+- Sin cuentas, anuncios, compras, analítica, micrófono ni peticiones a terceros.
+- El progreso (estrellas y vocal a practicar) se guarda **solo en el dispositivo** (`localStorage`).
+- El hosting (GitHub Pages) solo entrega los archivos.
+
+## Notas
+
+- Versión **v6.0** (2026-12-29). Voz: `es-PE-CamilaNeural` vía `edge-tts` (servicio gratuito no oficial de Microsoft Edge); revisar licencias si se comercializa.
+- La app no sustituye el juego con el adulto: incluye una guía de juegos sin pantalla en el panel «Para papás y mamás» (mantener presionado 1,4 s).
