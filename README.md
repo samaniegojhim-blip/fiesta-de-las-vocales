@@ -1,6 +1,6 @@
 # La Fiesta de las Vocales
 
-App infantil (3–4 años) para aprender las 5 vocales jugando: **Mimo** la mascota, coro «Las vocales cantan», **Canta tú**, **Jugar** (8 rondas), **¿Empiezan igual?**, **Traza**, **Globos**, **Palabras** y el **Álbum de la fiesta** (15 amigos que se ganan con estrellas). Voz neuronal pregrabada en español de Perú (Camila, `es-PE`), sin internet y sin recoger datos.
+App infantil (3–4 años) para aprender las 5 vocales jugando: inicio tipo parque con **Mimo** la mascota, racha amable, coro «Las vocales cantan», **Canta tú**, **Jugar** (8 rondas), **¿Empiezan igual?**, **Traza**, **Globos**, **Palabras** y el **Álbum de la fiesta** (15 amigos que se ganan con estrellas). Voz neuronal pregrabada en español de Perú (Camila, `es-PE`), sin internet y sin recoger datos.
 
 ## Probarla
 
@@ -27,5 +27,5 @@ Tras la primera visita queda en caché y **funciona sin conexión**.
 
 ## Notas
 
-- Versión **v6.0** (2026-12-29). Voz: `es-PE-CamilaNeural` vía `edge-tts` (servicio gratuito no oficial de Microsoft Edge); revisar licencias si se comercializa.
+- Versión **v7.0** (2026-12-29): inicio tipo parque y racha responsable (sin castigos ni bloqueos). Voz: `es-PE-CamilaNeural` vía `edge-tts` (servicio gratuito no oficial de Microsoft Edge); revisar licencias si se comercializa.
 - La app no sustituye el juego con el adulto: incluye una guía de juegos sin pantalla en el panel «Para papás y mamás» (mantener presionado 1,4 s).

@@ -1,9 +1,9 @@
-/* Service worker de «La Fiesta de las Vocales» v6.0
+/* Service worker de «La Fiesta de las Vocales» v7.0
    - Guarda la app (index.html, manifest e iconos) para abrirla sin conexión.
    - Navegación: red primero (para recibir versiones nuevas) con caída a caché.
    - Estáticos: caché primero.
-   - Al subir de versión, sube CACHE (fiesta-vocales-v6.0 -> v6.1...). */
-const CACHE = 'fiesta-vocales-v6.0';
+   - Al subir de versión, sube CACHE (fiesta-vocales-v7.0 -> v7.1...). */
+const CACHE = 'fiesta-vocales-v7.0';
 const CORE = ['./index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
