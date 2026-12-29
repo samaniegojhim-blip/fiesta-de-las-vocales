@@ -155,7 +155,7 @@ button.stars-pill:active{transform:translateY(2px);}
 .btn-play:active{transform:translateY(7px); box-shadow:0 3px 0 #0E7A4B, 0 6px 10px rgba(23,154,96,.3); animation:none;}
 @keyframes breathe{0%,100%{transform:scale(1);} 50%{transform:scale(1.035);}}
 #btn-play.btn-play{
-  width:100%; max-width:440px; min-height:clamp(62px, 9.6vh, 86px); padding:10px 40px 15px;
+  width:100%; max-width:440px; min-height:clamp(64px, 10.4vh, 88px); padding:10px 40px 15px;
   font-size:clamp(28px, 8vw, 42px); border:4px solid #FFF3B0;
   background:linear-gradient(180deg,#3FE09B 0%,#1FAE6F 58%,#179A60 100%);
   box-shadow:0 9px 0 #0E7A4B, 0 0 0 4px rgba(255,255,255,.62), 0 16px 24px rgba(23,154,96,.30);
@@ -895,6 +895,78 @@ button.stars-pill:active{transform:translateY(2px);}
   }
   .confetti-bit{display:none;}
 }
+
+
+/* ===== v8.0: profundidad 3D (render tipo videojuego con CSS transforms, sin WebGL) ===== */
+#app{perspective:1400px;}
+.screen.active{animation:screen-3d-in .24s cubic-bezier(.2,.9,.3,1) both;}
+@keyframes screen-3d-in{from{opacity:0; transform:translate3d(0,10px,-45px) scale(.965);} to{opacity:1; transform:none;}}
+#scr-home{overflow:hidden;}
+.park-sky{perspective:900px; transform-style:preserve-3d;}
+.sky-layer{position:absolute; inset:0; pointer-events:none; will-change:transform; transition:transform .22s ease-out;}
+.sky-layer.l-far{transform:translate3d(calc(var(--px,0) * 7px), calc(var(--py,0) * 4px), 0);}
+.sky-layer.l-mid{transform:translate3d(calc(var(--px,0) * -12px), calc(var(--py,0) * -5px), 0);}
+.sky-layer.l-near{transform:translate3d(calc(var(--px,0) * -22px), calc(var(--py,0) * -9px), 0);}
+.park-sky .sun{box-shadow:0 0 0 12px rgba(255,224,102,.35), 0 0 0 28px rgba(255,224,102,.16), 0 14px 30px rgba(255,170,0,.35), inset -8px -10px 18px rgba(230,130,0,.32), inset 8px 8px 14px rgba(255,255,255,.65);}
+.park-sky .cloud{box-shadow:0 8px 14px rgba(60,130,180,.22), inset 0 -5px 0 rgba(200,230,250,.7); filter:none;}
+.park-sky .cloud::before, .park-sky .cloud::after{box-shadow:inset 0 -4px 0 rgba(200,230,250,.7);}
+.hill.hill-back{position:absolute; left:-16%; right:-30%; bottom:16px; height:clamp(90px, 15vh, 150px); border-radius:50% 55% 0 0 / 75% 80% 0 0; background:linear-gradient(180deg,#B9F07E 0%,#86DD5C 100%); box-shadow:inset 0 6px 0 rgba(255,255,255,.35);}
+.foreground-bush{position:absolute; bottom:-26px; width:clamp(110px, 32vw, 210px); height:clamp(64px, 10vh, 100px); border-radius:50% 50% 30% 30%; background:radial-gradient(circle at 35% 28%, #63C64B 0%, #3E9E34 70%, #33862C 100%); box-shadow:inset 0 6px 0 rgba(255,255,255,.2), 0 10px 18px rgba(20,80,20,.25);}
+.foreground-bush.b1{left:-44px;}
+.foreground-bush.b2{right:-50px; width:clamp(90px, 24vw, 170px); height:clamp(52px, 8vh, 84px);}
+.park-sky .park-hill{box-shadow:inset 0 8px 0 rgba(255,255,255,.4), inset 0 -14px 22px rgba(20,90,20,.22), 0 0 26px rgba(70,160,50,.35);}
+.home-top .brand-chip, .home-counters > *{box-shadow:0 4px 0 rgba(45,42,74,.10), 0 10px 16px rgba(45,42,74,.12), inset 0 2px 0 rgba(255,255,255,.85);}
+.hero-card{
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .18s ease-out, box-shadow .18s ease-out; transform-style:preserve-3d;
+  background:linear-gradient(160deg, rgba(255,255,255,.99) 0%, rgba(255,246,224,.97) 55%, rgba(255,238,200,.95) 100%);
+  box-shadow:0 8px 0 rgba(45,42,74,.11), 0 16px 0 rgba(45,42,74,.05), 0 24px 34px rgba(45,42,74,.18), inset 0 2px 0 #fff;
+}
+.hero-card.tilting{transition:transform .05s linear, box-shadow .05s linear;}
+.hero-card .mimo-btn{transform:translateZ(26px); filter:drop-shadow(0 10px 10px rgba(45,42,74,.22));}
+.home-mascot::after{content:''; position:absolute; left:50%; bottom:4px; width:62%; height:10px; transform:translateX(-50%); border-radius:50%; background:rgba(45,42,74,.16); filter:blur(3px); pointer-events:none; z-index:-1;}
+.hero-card .hero-title{transform:translateZ(14px);}
+#btn-play.btn-play{
+  position:relative; overflow:hidden;
+  box-shadow:0 10px 0 #0E7A4B, 0 16px 0 #0A5C38, 0 0 0 4px rgba(255,255,255,.62), 0 24px 34px rgba(23,154,96,.36), inset 0 3px 0 rgba(255,255,255,.45), inset 0 -6px 0 rgba(0,0,0,.14);
+}
+#btn-play.btn-play::after{content:''; position:absolute; top:-60%; left:-40%; width:32%; height:220%; background:linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent); transform:skewX(-22deg) rotate(8deg); animation:btn-shine 3.6s ease-in-out infinite; pointer-events:none;}
+@keyframes btn-shine{0%,55%{left:-40%;} 85%,100%{left:130%;}}
+#btn-play.btn-play:active{transform:translateY(8px) scale(.985); box-shadow:0 2px 0 #0E7A4B, 0 4px 0 #0A5C38, 0 0 0 4px rgba(255,255,255,.62), 0 8px 12px rgba(23,154,96,.3), inset 0 3px 0 rgba(255,255,255,.45);}
+.vowels-shelf{box-shadow:0 7px 0 rgba(45,42,74,.10), 0 14px 0 rgba(45,42,74,.04), 0 20px 28px rgba(45,42,74,.14), inset 0 2px 0 #fff;}
+.mini-vcard{
+  transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--rot,0deg));
+  transition:transform .16s ease-out, box-shadow .16s ease-out;
+  box-shadow:0 6px 0 var(--cd), 0 10px 0 rgba(45,42,74,.10), 0 16px 20px rgba(45,42,74,.22), inset 0 2px 0 rgba(255,255,255,.45), inset 0 -4px 0 rgba(0,0,0,.12);
+}
+.mini-vcard:nth-child(odd){--rot:-3deg;}
+.mini-vcard:nth-child(even){--rot:3deg;}
+.mini-vcard.tilting{transition:transform .05s linear; z-index:3;}
+.home-extra{perspective:1000px;}
+.home-extra .btn-extra{
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .16s ease-out, box-shadow .16s ease-out;
+  box-shadow:0 7px 0 var(--t3,#1C4AA0), 0 12px 0 rgba(20,20,50,.14), 0 20px 28px rgba(45,42,74,.24), inset 0 2px 0 rgba(255,255,255,.32), inset 0 -5px 0 rgba(0,0,0,.14);
+}
+.home-extra .btn-extra::after{
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:1;
+  background:radial-gradient(circle at var(--gx,30%) var(--gy,25%), rgba(255,255,255,.4) 0%, rgba(255,255,255,.08) 34%, transparent 58%);
+  opacity:0; transition:opacity .18s ease;
+}
+.home-extra .btn-extra.tilting{transition:transform .05s linear, box-shadow .05s linear;}
+.home-extra .btn-extra.tilting::after{opacity:1;}
+.home-extra .btn-extra:active{transform:perspective(900px) translateY(5px) scale(.985); box-shadow:0 2px 0 var(--t3,#1C4AA0), 0 5px 0 rgba(20,20,50,.12), 0 8px 12px rgba(45,42,74,.2), inset 0 2px 0 rgba(255,255,255,.28);}
+.vcard, .igual-opt, .piccard, .amigo.on{
+  box-shadow:0 9px 0 var(--cd, var(--shadow)), 0 15px 0 rgba(45,42,74,.08), 0 22px 30px rgba(45,42,74,.2), inset 0 3px 0 rgba(255,255,255,.28), inset 0 -5px 0 rgba(0,0,0,.10);
+}
+.speaker-orb{box-shadow:0 8px 0 #C06E00, 0 13px 0 rgba(120,60,0,.25), 0 20px 26px rgba(242,140,0,.36), inset 0 3px 0 rgba(255,255,255,.45), inset 0 -5px 0 rgba(0,0,0,.14);}
+.icon-btn{box-shadow:0 5px 0 #D9CFBB, 0 9px 0 rgba(45,42,74,.06), 0 14px 18px rgba(45,42,74,.16), inset 0 2px 0 #fff;}
+.btn-play, .btn-eco, .btn-soft{box-shadow:0 7px 0 var(--shadow), 0 12px 0 rgba(45,42,74,.06), 0 18px 24px rgba(45,42,74,.14), inset 0 2px 0 #fff;}
+@media (prefers-reduced-motion: reduce){
+  .sky-layer, .hero-card, .mini-vcard, .home-extra .btn-extra{transform:none !important; transition:none !important;}
+  #btn-play.btn-play::after{display:none;}
+  .screen.active{animation:none !important;}
+}
 </style>
 </head>
 <body>
@@ -903,10 +975,16 @@ button.stars-pill:active{transform:translateY(2px);}
   <!-- ============ INICIO (v7.0: Parque de las Vocales) ============ -->
   <section id="scr-home" class="screen active" aria-label="Inicio">
     <div class="park-sky" aria-hidden="true">
-      <span class="sun"></span>
-      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
-      <span class="rainbow"></span>
-      <span class="park-hill"></span>
+      <div class="sky-layer l-far">
+        <span class="sun"></span>
+        <span class="rainbow"></span>
+        <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+      </div>
+      <div class="sky-layer l-mid"><span class="hill hill-back"></span></div>
+      <div class="sky-layer l-near">
+        <span class="park-hill"></span>
+        <span class="foreground-bush b1"></span><span class="foreground-bush b2"></span>
+      </div>
     </div>
     <header class="home-top">
       <div class="brand-chip"><span class="b-long">🌈 La Fiesta de las Vocales</span><span class="b-short">🌈 Vocales</span></div>
@@ -946,7 +1024,7 @@ button.stars-pill:active{transform:translateY(2px);}
     </div>
     <footer class="home-foot">
       <button id="btn-parents" class="btn-parents" type="button" aria-label="Panel para papás y mamás: mantener presionado">Para papás y mamás · mantener presionado</button>
-      <span class="ver">v7.0</span>
+      <span class="ver">v8.0</span>
     </footer>
   </section>
 
@@ -1161,7 +1239,7 @@ button.stars-pill:active{transform:translateY(2px);}
         <button id="pv-reset" class="pv-btn danger" type="button">Borrar progreso</button>
         <button id="pv-close" class="pv-btn" type="button">Cerrar</button>
       </div>
-      <p class="pv-ver">La Fiesta de las Vocales · v7.0 · voz neuronal, 6 juegos, álbum y panel, sin internet (3–4 años)</p>
+      <p class="pv-ver">La Fiesta de las Vocales · v8.0 · voz neuronal, 6 juegos, álbum y panel, sin internet (3–4 años)</p>
     </div>
   </div>
 
@@ -1177,7 +1255,7 @@ button.stars-pill:active{transform:translateY(2px);}
    Permisos: un solo perfil local (el niño); sin cuentas ni red.
    Escritura atomica: recordRound() hace un solo setItem por ronda.
    ============================================================ */
-var APP_VERSION = '7.0';
+var APP_VERSION = '8.0';
 var KEY = 'fiesta_vocales_v1';
 var ROUNDS = 8;
 var IGUAL_ROUNDS = 6;
@@ -2913,6 +2991,54 @@ document.addEventListener('visibilitychange', function(){
   }
 });
 
+
+/* ============================================================
+   v8.0: PROFUNDIDAD 3D (solo CSS transforms; sin WebGL ni librerías)
+   - Parallax: las capas del parque (lejos/medio/cerca) se desplazan a distinto ritmo con el dedo/ratón.
+   - Tilt: las tarjetas de juegos, las vocales y el hero se inclinan suavemente en 3D y muestran un brillo.
+   - Se desactiva con prefers-reduced-motion. Solo mueve transform (compositor), sin recalcular layout.
+   ============================================================ */
+var reduceMotion = false;
+try{ reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+function initParallax(){
+  var home = $('scr-home'); if(!home) return;
+  home.addEventListener('pointermove', function(e){
+    if(reduceMotion) return;
+    var w = window.innerWidth || 1, h = window.innerHeight || 1;
+    var x = Math.max(-1, Math.min(1, (e.clientX / w) * 2 - 1));
+    var y = Math.max(-1, Math.min(1, (e.clientY / h) * 2 - 1));
+    home.style.setProperty('--px', x.toFixed(3));
+    home.style.setProperty('--py', y.toFixed(3));
+  }, { passive:true });
+  var reset = function(){ home.style.setProperty('--px', '0'); home.style.setProperty('--py', '0'); };
+  home.addEventListener('pointerleave', reset, { passive:true });
+  home.addEventListener('pointercancel', reset, { passive:true });
+}
+function initTilt(){
+  if(reduceMotion) return;
+  var els = document.querySelectorAll('.home-extra .btn-extra, .home-vowels .mini-vcard, .hero-card');
+  Array.prototype.forEach.call(els, function(el){
+    var reset = function(){
+      el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg');
+      el.style.setProperty('--gx', '30%'); el.style.setProperty('--gy', '25%');
+      el.classList.remove('tilting');
+    };
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect(); if(!r.width || !r.height) return;
+      var fx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      var fy = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      el.style.setProperty('--rx', ((0.5 - fy) * 12).toFixed(2) + 'deg');
+      el.style.setProperty('--ry', ((fx - 0.5) * 14).toFixed(2) + 'deg');
+      el.style.setProperty('--gx', (fx * 100).toFixed(1) + '%');
+      el.style.setProperty('--gy', (fy * 100).toFixed(1) + '%');
+      el.classList.add('tilting');
+    }, { passive:true });
+    el.addEventListener('pointerleave', reset, { passive:true });
+    el.addEventListener('pointercancel', reset, { passive:true });
+    el.addEventListener('pointerup', function(){ setTimeout(reset, 160); }, { passive:true });
+  });
+}
+
 /* ============================================================
    ARRANQUE
    ============================================================ */
@@ -2920,6 +3046,8 @@ buildMimoHosts();
 buildHome();
 buildCoro();
 renderStars();
+initParallax();
+initTilt();
 showScreen('home');
 window.__fiesta = { version:APP_VERSION, key:KEY, audioLog:[], audioDurations:{}, texts:VOICE_TEXTS, traceCoverage:null, getTrace:function(){ return traceState ? { idx:traceState.idx, mayus:traceState.mayus, letter:traceLetterFor(VOWELS[traceState.idx]), locked:traceState.locked, coverage:traceState.lastCoverage, mask: traceState.mask ? traceState.mask.length : -1, pts: traceState.strokes.reduce(function(a,st){ return a + st.length; }, 0), fontPx: traceState.fontPx, size: traceState.size } : null; }, getAlbum:function(){ return albumStatus; }, globosRounds:GLOBOS_ROUNDS, palabrasRounds:PALABRAS_ROUNDS, streakNext:streakNext, localDayStr:localDayStr, getStreak:function(){ return { days: progress.streakDays || 0, best: progress.bestStreak || 0, lastDay: progress.lastStreakDay || null }; } };
 
